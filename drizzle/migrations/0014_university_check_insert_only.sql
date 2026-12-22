@@ -1,0 +1,2 @@
+DROP TRIGGER IF EXISTS validate_registration_university ON public.teams;
+CREATE TRIGGER validate_registration_university BEFORE INSERT ON public.teams FOR EACH ROW EXECUTE FUNCTION public.validate_registration_university();
