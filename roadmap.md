@@ -1,0 +1,38 @@
+# Completion checklist
+- [x] Add participant certificate/results emails with saved round scores, coordinator-selected ten finalists and three winners, Drive certificate button and Lovable-only hourly queue; 106 tests passed, real coordinator preview and temporary-recipient queue/dedup verified. Delivery protection suppressed the test address; real inbox delivery and Drive sharing permissions remain unverified. Keep the certificate page open for automatic hourly continuation.
+- [x] Add food and attendance volunteer invitations automatically after access is saved, matching judge branding without manager wording; deployed, signed-in automatic attempts and saved access verified, 94 tests passed. Disposable recipients were suppressed, so real inbox delivery remains unverified.
+- [x] Restrict food coupons to scanned-in members, with individual sends and attendance details; real temporary present/absent check passed, suppression saved without a false mailed timestamp.
+- [x] Add participant email lookup by type, team, member and pending/sent/queued/failed/blocked status, filtered selection, and all-type history; desktop/phone checks passed.
+- [x] Improve certificate readiness/version status, individual stored-recipient notices and filtered campaign control; 87 regression tests passed and functions deployed.
+- [x] Remove the Brevo prerequisite for list sends; certificate/results queues always use Lovable email, independently of other provider settings.
+- [x] Match presentation-manager invitations to judge branding, correct judgement-portal links, and deploy both invitation flows; automatic manager send and judge destination checked with temporary accounts, both sends correctly report suppressed test addresses.
+- [x] Repair public and coordinator image rendering; all existing sponsor, gallery and coordinator images loaded real bytes, and gallery previews/close and both email buttons passed desktop and phone checks.
+- [x] Deploy confirmation and review notices; connect individual and all-pending resends; globally unwrap server errors; verify searchable audit history.
+- [x] Add PPT byte progress, selected-file retention, safe retry/status checks, and audited coordinator deletion; real temporary-team interrupted upload and deletion passed.
+- [x] Send branded judge invitation on addition and provide resend; verify saved-recipient/role rules and dashboard access.
+- [ ] Verify actual invitation/confirmation inbox delivery — temporary test recipient is suppressed; no real pending request was changed or emailed during checks.
+- [x] Allocate team serials atomically during registration so simultaneous registrations cannot share a number; rollback-only duplicate-preview test passed, existing serials have no duplicates.
+- [x] Apply and verify public-counts single-scan totals; homepage uses one request, repeat load uses cache, totals remain 80/0/0.
+- [x] Remove PPT submission OTP and automatic confirmation email; handler tests and no-write browser rehearsal passed; function deployed.
+- [x] Measure count-query database work and verify repeat-load caching: one scan rather than three access paths, shared buffer hits 83 → 58, homepage requests 3 → 1 → 0 on revisit.
+- [ ] Complete certificate/result manual queues, coordinator follow-up filters, and verification countdown checks.
+- [x] Remove tested practice registration mode; retain no-write browser regression tests.
+- [ ] Persist only approved public page data and public file bytes on visitors' devices; verify repeat loads.
+- [ ] Correct asset-query file URLs and branded links across participant/coordinator views.
+- [ ] Add coordinator team follow-up filters and extend manual queues to certificates/results.
+- [ ] Complete coordinator editing of team/member details, universities and images; synchronize participant pages.
+- [x] Campaign emails use the branded dark template (same look as OTP emails); preview + sends updated.
+- [x] Campaigns send via Lovable only (up to 100/hour); Brevo unused anywhere until activated by admin OTP in the dashboard.
+- [x] Remove student ID card upload completely (registration form, validation, server trigger).
+- [x] Fix team-number gaps: fill 012-017 first, then continue upward; verify no duplicates.
+- [x] Add tests: provider switching/recovery, OTP expiry/resend, branded file links.
+- [ ] Verify signed-in campaign controls and older coordinator editing/queue flows — blocked: no auth account matches the requesting user; sign in to the preview to continue.
+- [ ] Verify 60-second codes and 120-second countdowns on every OTP screen.
+- [x] Remove R2 usage and provider-visible file links; verify public/private branded file viewing.
+- [ ] Check registration validation and submission end to end.
+- [x] Run regression tests and public/submission browser checks.
+- [x] Authenticated coordinator/judge/submission checks use a temporary test account; all temporary team, submission, and judge records cleaned up.
+- [x] One-click coordinator "Update website now" publishes the public site copy; homepage counter and coordinator cards read it too.
+- [x] Member desk: search any participant, edit details, send attendance/food/PPT/result emails to one member or whole team.
+- [x] Attendance scan windows (date + time, one scan per member per window) with PDF, Excel and 4-per-page team card exports.
+- [x] Bulk result emails strictly leader-only; homepage PPT count reads real submissions; PPT downloads stream without buffering.
