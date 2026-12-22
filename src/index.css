@@ -1,0 +1,504 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Aarambhathon Dark Cyber Theme */
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 6%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Electric Blue Primary */
+    --primary: 195 100% 50%;
+    --primary-foreground: 240 10% 3.9%;
+
+    /* Cyber Green Secondary */
+    --secondary: 158 100% 50%;
+    --secondary-foreground: 240 10% 3.9%;
+
+    /* Warm Amber Accent */
+    --accent: 38 95% 60%;
+    --accent-foreground: 240 10% 3.9%;
+
+    --muted: 240 10% 15%;
+    --muted-foreground: 240 5% 65%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 10% 15%;
+    --input: 240 10% 15%;
+    --ring: 195 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Glow effects */
+    --glow-primary: 195 100% 50%;
+    --glow-secondary: 158 100% 50%;
+    --glow-accent: 38 95% 60%;
+  /* Additional glows used by features */
+  --glow-yellow: 48 100% 50%;
+  --glow-pink: 320 85% 55%;
+  --glow-blue: 210 100% 50%;
+
+    /* TV newsroom presentation */
+    --tv-stage-shadow: 0 32px 100px hsl(210 100% 2% / 0.8);
+    --tv-logo-shadow: 0 0 20px hsl(var(--primary) / 0.45);
+    --tv-holding-background: radial-gradient(circle at 50% 45%, hsl(var(--primary) / 0.16), hsl(205 72% 5%) 52%, hsl(var(--background)) 100%);
+    --tv-video-shade: linear-gradient(180deg, hsl(var(--background) / 0.62) 0%, transparent 31%, transparent 54%, hsl(var(--background) / 0.76) 100%);
+
+    /* Gradients */
+    --gradient-cyber: linear-gradient(135deg, hsl(195 100% 50% / 0.2), hsl(38 95% 60% / 0.2));
+    --gradient-hero: linear-gradient(180deg, hsl(240 10% 3.9%) 0%, hsl(195 100% 10% / 0.3) 50%, hsl(240 10% 3.9%) 100%);
+
+    /* Glow intensities */
+    --glow-sm: 0 0 8px hsl(var(--glow-primary) / 0.5);
+    --glow-md: 0 0 20px hsl(var(--glow-primary) / 0.6), 0 0 40px hsl(var(--glow-primary) / 0.3);
+    --glow-lg: 0 0 30px hsl(var(--glow-primary) / 0.8), 0 0 60px hsl(var(--glow-primary) / 0.5), 0 0 90px hsl(var(--glow-primary) / 0.3);
+  }
+}
+
+@layer utilities {
+  .tv-scanlines {
+    background-image: linear-gradient(to bottom, transparent 50%, hsl(var(--background) / 0.18) 50%);
+    background-size: 100% 4px;
+  }
+
+  .tv-ticker-track {
+    animation: tv-ticker linear infinite;
+  }
+
+  @keyframes tv-ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tv-ticker-track { animation: none; }
+  }
+}
+
+.verify-registry-grid {
+  background-image:
+    linear-gradient(hsl(var(--primary) / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--primary) / 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black, transparent 92%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Poppins'];
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-['Orbitron'] font-bold;
+  }
+
+  /* Glow utilities */
+  .glow-text-primary {
+    text-shadow: 0 0 10px hsl(var(--glow-primary) / 0.8),
+                 0 0 20px hsl(var(--glow-primary) / 0.6),
+                 0 0 30px hsl(var(--glow-primary) / 0.4);
+  }
+
+  .glow-text-secondary {
+    text-shadow: 0 0 10px hsl(var(--glow-secondary) / 0.8),
+                 0 0 20px hsl(var(--glow-secondary) / 0.6),
+                 0 0 30px hsl(var(--glow-secondary) / 0.4);
+  }
+
+  .glow-text-accent {
+    text-shadow: 0 0 10px hsl(var(--glow-accent) / 0.8),
+                 0 0 20px hsl(var(--glow-accent) / 0.6),
+                 0 0 30px hsl(var(--glow-accent) / 0.4);
+  }
+
+  .glow-border-primary {
+    box-shadow: 0 0 15px hsl(var(--glow-primary) / 0.5),
+                0 0 30px hsl(var(--glow-primary) / 0.3),
+                inset 0 0 15px hsl(var(--glow-primary) / 0.2);
+  }
+
+  /* Continuously travelling glowing border frame (team cards) */
+  .glow-frame {
+    position: relative;
+    border-radius: 1rem;
+    padding: 2px;
+    background-image: linear-gradient(
+      115deg,
+      hsl(var(--glow-primary) / 0.9),
+      hsl(195 100% 62% / 0.9),
+      hsl(var(--glow-accent) / 0.9),
+      hsl(205 95% 58% / 0.9),
+      hsl(var(--glow-primary) / 0.9)
+    );
+    background-size: 300% 300%;
+    animation: glow-frame-travel 7s linear infinite;
+  }
+
+  .glow-frame::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    background-image: inherit;
+    background-size: 300% 300%;
+    animation: glow-frame-travel 7s linear infinite;
+    filter: blur(16px);
+    opacity: 0.5;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  @keyframes glow-frame-travel {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glow-frame,
+    .glow-frame::after { animation: none; }
+  }
+
+
+
+  .glow-border-secondary {
+    box-shadow: 0 0 15px hsl(var(--glow-secondary) / 0.5),
+                0 0 30px hsl(var(--glow-secondary) / 0.3),
+                inset 0 0 15px hsl(var(--glow-secondary) / 0.2);
+  }
+
+  .glow-border-accent {
+    box-shadow: 0 0 15px hsl(var(--glow-accent) / 0.5),
+                0 0 30px hsl(var(--glow-accent) / 0.3),
+                inset 0 0 15px hsl(var(--glow-accent) / 0.2);
+  }
+
+  /* Extra glow utilities for additional colors used in features */
+  .glow-text-yellow {
+    text-shadow: 0 0 10px hsl(var(--glow-yellow) / 0.8),
+                 0 0 20px hsl(var(--glow-yellow) / 0.6),
+                 0 0 30px hsl(var(--glow-yellow) / 0.4);
+  }
+
+  .glow-border-yellow {
+    box-shadow: 0 0 15px hsl(var(--glow-yellow) / 0.5),
+                0 0 30px hsl(var(--glow-yellow) / 0.3),
+                inset 0 0 15px hsl(var(--glow-yellow) / 0.2);
+  }
+
+  .glow-text-pink {
+    text-shadow: 0 0 10px hsl(var(--glow-pink) / 0.8),
+                 0 0 20px hsl(var(--glow-pink) / 0.6),
+                 0 0 30px hsl(var(--glow-pink) / 0.4);
+  }
+
+  .glow-border-pink {
+    box-shadow: 0 0 15px hsl(var(--glow-pink) / 0.5),
+                0 0 30px hsl(var(--glow-pink) / 0.3),
+                inset 0 0 15px hsl(var(--glow-pink) / 0.2);
+  }
+
+  .glow-text-blue {
+    text-shadow: 0 0 10px hsl(var(--glow-blue) / 0.8),
+                 0 0 20px hsl(var(--glow-blue) / 0.6),
+                 0 0 30px hsl(var(--glow-blue) / 0.4);
+  }
+
+  .glow-border-blue {
+    box-shadow: 0 0 15px hsl(var(--glow-blue) / 0.5),
+                0 0 30px hsl(var(--glow-blue) / 0.3),
+                inset 0 0 15px hsl(var(--glow-blue) / 0.2);
+  }
+
+  /* Animated gradient background */
+  .gradient-animated {
+    background: linear-gradient(
+      45deg,
+      hsl(195 100% 50% / 0.10),
+      hsl(205 95% 55% / 0.08),
+      hsl(188 90% 55% / 0.09),
+      hsl(215 90% 55% / 0.07),
+      hsl(195 100% 50% / 0.10)
+    );
+    background-size: 400% 400%;
+    animation: gradient-shift 10s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Holographic shimmer effect */
+  .holographic {
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      hsl(var(--primary) / 0.15) 50%,
+      transparent 60%
+    );
+    background-size: 200% 100%;
+    animation: holographic-shift 3s ease infinite;
+  }
+
+  @keyframes holographic-shift {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Floating animation */
+  .float-animation {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* Pulse ring */
+  .pulse-ring {
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-ring {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4); }
+    50% { box-shadow: 0 0 0 12px hsl(var(--primary) / 0); }
+  }
+
+  /* Smooth scroll */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Scanline overlay for cyberpunk feel */
+  .scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(var(--background) / 0.03) 2px,
+      hsl(var(--background) / 0.03) 4px
+    );
+    pointer-events: none;
+  }
+}
+
+/* Neon glow animation */
+@keyframes neon-glow {
+  0%, 100% { box-shadow: 0 0 8px currentColor, 0 0 16px currentColor, 0 0 24px currentColor; }
+  50% { box-shadow: 0 0 16px currentColor, 0 0 32px currentColor, 0 0 48px currentColor; }
+}
+
+/* Neon text flicker */
+@keyframes text-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 40px currentColor; }
+  20%, 24%, 55% { opacity: 0.6; text-shadow: none; }
+}
+
+.text-flicker {
+  animation: text-flicker 3s linear infinite;
+}
+
+/* Floating particles */
+@keyframes particle-float {
+  0% { transform: translateY(0) translateX(0) scale(0); opacity: 0; }
+  10% { opacity: 1; transform: scale(1); }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-100vh) translateX(50px) scale(0.5); opacity: 0; }
+}
+
+/* Glitch effect */
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+.glitch-hover:hover {
+  animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both;
+}
+
+/* Cyber grid background */
+.cyber-grid {
+  background-image:
+    linear-gradient(hsl(var(--primary) / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--primary) / 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Rotating border */
+@keyframes border-rotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.rotating-border {
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--secondary)), hsl(var(--primary)));
+  background-size: 300% 100%;
+  animation: border-rotate 3s linear infinite;
+}
+
+/* Enhanced card hover */
+.card-3d {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+}
+.card-3d:hover {
+  transform: perspective(1000px) rotateY(-2deg) rotateX(2deg) translateY(-8px);
+  box-shadow: 0 20px 60px hsl(var(--primary) / 0.2), 0 0 40px hsl(var(--primary) / 0.1);
+}
+
+.glow-border {
+  animation: neon-glow 2s infinite alternate;
+  transition: border-color 0.3s ease;
+}
+
+
+/* Countdown styles */
+.countdown-box {
+  @apply px-5 py-4 rounded-xl backdrop-blur-sm flex flex-col items-center justify-center;
+  /* Use explicit colors with CSS variables instead of Tailwind shorthand classes that may not be generated */
+  background-color: hsl(var(--primary) / 0.06);
+  border: 1px solid hsl(var(--primary) / 0.2);
+  min-width: 96px;
+  box-shadow: 0 8px 30px rgba(30,144,255,0.06), 0 0 30px rgba(78,184,255,0.06);
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
+.countdown-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: hsl(var(--primary));
+  text-shadow: 0 0 10px hsl(var(--glow-primary) / 0.9), 0 0 24px hsl(var(--glow-primary) / 0.6);
+}
+.countdown-label {
+  font-size: 0.75rem;
+  color: rgb(175 184 193 / 0.85);
+  margin-top: 4px;
+}
+
+@keyframes pulse-glow {
+  0% { transform: translateY(0) scale(1); box-shadow: 0 6px 18px rgba(78,184,255,0.04), 0 0 8px rgba(78,184,255,0.04); }
+  50% { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 36px rgba(78,184,255,0.08), 0 0 24px rgba(78,184,255,0.12); }
+  100% { transform: translateY(0) scale(1); box-shadow: 0 6px 18px rgba(78,184,255,0.04), 0 0 8px rgba(78,184,255,0.04); }
+}
+
+/* Sponsor infinite scroll - truly infinite with no pauses */
+@keyframes sponsor-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-sponsor-scroll {
+  animation: sponsor-scroll 30s linear infinite;
+  will-change: transform;
+  min-width: max-content;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Gallery Marquee */
+.marquee-row {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+}
+
+.marquee-left {
+  animation: marquee-scroll-left 45s linear infinite;
+}
+
+.marquee-right {
+  animation: marquee-scroll-right 45s linear infinite;
+}
+
+@keyframes marquee-scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-scroll-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.marquee-card {
+  position: relative;
+  flex-shrink: 0;
+  width: 200px;
+  height: 150px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card) / 0.5);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.marquee-card:hover {
+  border-color: hsl(var(--primary) / 0.5);
+  box-shadow: 0 0 20px hsl(var(--primary) / 0.2);
+}
+
+@media (min-width: 640px) {
+  .marquee-card {
+    width: 265px;
+    height: 180px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .marquee-card {
+    width: 160px;
+    height: 120px;
+  }
+}
+
+/* Micro-interaction: card tilt on hover */
+.tilt-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+}
+.tilt-card:hover {
+  transform: perspective(800px) rotateX(2deg) rotateY(-3deg) translateY(-4px);
+  box-shadow: 0 12px 40px hsl(var(--primary) / 0.15);
+}
