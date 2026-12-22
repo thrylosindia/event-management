@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aarambhathon Organiser ID Card (Portrait)</title>
+
+  <!-- Replace fonts if you prefer — these match a modern tech vibe -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --card-width-mm: 54mm;    /* portrait width */
+      --card-height-mm: 85.6mm; /* portrait height (standard CR80 rotated) */
+      --bg-grad-1: #0f0b1f;     /* deep indigo */
+      --bg-grad-2: #1a1540;     /* darker purple */
+      --accent: #7c3aff;        /* energetic purple */
+      --muted: #bfc6e6;
+      --white: #ffffff;
+      --card-radius: 6mm;
+      --bleed: 3mm; /* extra margin if printing with bleed */
+    }
+
+    /* Page centering */
+    html,body{
+      height:100%;
+      margin:0;
+      background: #f2f4f9;
+      font-family: 'Montserrat', sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      box-sizing:border-box;
+    }
+
+    /* Container to show card with safe margin on screen */
+    .card-wrap{
+      background: linear-gradient(180deg, rgba(124,58,255,0.06), transparent 35%);
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(10,10,20,0.12);
+    }
+
+    /* Actual card */
+    .id-card{
+      width: var(--card-width-mm);
+      height: var(--card-height-mm);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 6px 18px rgba(10,10,20,0.18);
+      background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
+      color: var(--white);
+      -webkit-print-color-adjust: exact; /* preserve background when printing */
+      print-color-adjust: exact;
+    }
+
+    /* Top stripe with logos */
+    .id-top {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      padding:10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+    }
+    .org-logo {
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .org-logo img{
+      height: 34px;
+      width: auto;
+      object-fit:contain;
+      border-radius:6px;
+      background: rgba(255,255,255,0.02);
+      padding:4px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight:600;
+      letter-spacing:0.6px;
+      color: var(--muted);
+    }
+
+    /* Main body */
+    .id-body{
+      display:grid;
+      grid-template-columns: 36% 1fr;
+      gap:12px;
+      padding: 14px;
+      align-items:start;
+    }
+
+    /* Photo panel */
+    .photo-wrap{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+    }
+    .photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 6px;
+      overflow:hidden;
+      border: 2px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.05));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .role-chip{
+      background: rgba(255,255,255,0.04);
+      padding:6px 8px;
+      border-radius:10px;
+      text-align:center;
+      color:var(--muted);
+      font-size:11px;
+      width:100%;
+    }
+
+    /* Info panel */
+    .info{
+      padding:6px 6px 0 6px;
+    }
+    .event-title{
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      letter-spacing:1px;
+      margin:0;
+      color:var(--accent);
+      text-transform:uppercase;
+    }
+    .subtitle{
+      font-size:10px;
+      color:var(--muted);
+      margin-top:2px;
+      margin-bottom:8px;
+    }
+
+    .name{
+      font-weight:700;
+      font-size:16px;
+      margin:6px 0 2px 0;
+      color: #fff;
+    }
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:6px;
+    }
+    .meta .item{
+      font-size:11px;
+      color:var(--muted);
+      background: rgba(255,255,255,0.02);
+      padding:6px 8px;
+      border-radius:8px;
+    }
+
+    /* Bottom details & QR */
+    .card-bottom{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding: 10px 14px;
+      gap:12px;
+      margin-top:6px;
+      border-top: 1px dashed rgba(255,255,255,0.04);
+    }
+    .left-bottom{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .left-bottom .small{
+      font-size:10px;
+      color:var(--muted);
+    }
+    .id-code{
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:1px;
+      color:var(--white);
+      background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      padding:6px 8px;
+      border-radius:6px;
+      display:inline-block;
+    }
+
+    .qr-wrap{
+      width:72px;
+      height:72px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.05));
+      border-radius:8px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    .qr-wrap img{
+      width:66px;
+      height:66px;
+      object-fit:contain;
+    }
+
+    /* small footer text along card edge */
+    .vertical-strip{
+      position:absolute;
+      right: 10px;
+      top: 46%;
+      transform: translateY(-50%) rotate(90deg);
+      transform-origin:center;
+      font-size:9px;
+      letter-spacing:1px;
+      color: rgba(255,255,255,0.06);
+      text-transform:uppercase;
+    }
+
+    /* Print adjustments: remove shadows on print and center page */
+    @media print{
+      body { background: white; }
+      .card-wrap { box-shadow:none; padding:0; }
+      .id-card { box-shadow:none; page-break-inside: avoid; }
+    }
+
+    /* Small responsive tweak for very small screens */
+    @media (max-width:420px){
+      .id-card{ transform: scale(0.9); transform-origin:center; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="card-wrap">
+    <div class="id-card" role="region" aria-label="Aarambhathon Organiser ID Card">
+      <!-- Top bar: logos -->
+      <div class="id-top">
+        <div class="org-logo">
+          <!-- Replace logo URLs -->
+          <img src="https://via.placeholder.com/160x40.png?text=Tech+Tribex" alt="Tech Tribex Logo">
+          <img src="https://via.placeholder.com/160x40.png?text=K.R.+MANGALAM" alt="K.R. Mangalam University Logo" style="height:30px;">
+        </div>
+        <div class="badge">Aarambhathon 2025</div>
+      </div>
+
+      <!-- Body -->
+      <div class="id-body">
+        <!-- Photo + role -->
+        <div class="photo-wrap">
+          <div class="photo">
+            <!-- Replace with organiser photo -->
+            <img src="https://via.placeholder.com/400x600.png?text=Organiser+Photo" alt="Organiser Photo">
+          </div>
+          <div class="role-chip">Event Organiser</div>
+        </div>
+
+        <!-- Info -->
+        <div class="info">
+          <div class="event-title">Aarambhathon</div>
+          <div class="subtitle">First-Year Exclusive Hackathon • Tech Tribex • Centre of Excellence (AI)</div>
+
+          <div class="name" id="person-name">Utsav Ratan</div>
+
+          <div class="meta">
+            <div class="item">Role: <strong style="color:var(--accent); margin-left:6px;">Organiser</strong></div>
+            <div class="item">Dept: <strong style="margin-left:6px;">Student Affairs</strong></div>
+            <div class="item">Contact: <strong style="margin-left:6px;">+91 98765 43210</strong></div>
+          </div>
+
+          <div style="margin-top:10px; font-size:12px; color:var(--muted); line-height:1.25;">
+            <strong>Note:</strong> Carry this ID at all times during event operations. This card is non-transferable and valid for Aarambhathon 2025.
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="card-bottom">
+        <div class="left-bottom">
+          <div class="small">ID Number</div>
+          <div class="id-code" id="id-number">ABH-ORG-001</div>
+          <div style="height:6px;"></div>
+          <div class="small">Valid Till</div>
+          <div style="font-weight:600; color:var(--muted);">31 Dec 2025</div>
+        </div>
+
+        <div class="qr-wrap" title="QR / Verification">
+          <!-- Replace with actual QR image that links to verification page -->
+          <img src="https://via.placeholder.com/140.png?text=QR" alt="QR Code">
+        </div>
+      </div>
+
+      <div class="vertical-strip">organiser • aarambhathon</div>
+    </div>
+  </div>
+
+  <!-- --- USAGE NOTES ---
+    * Replace placeholder images:
+      - Top logos (Tech Tribex & K.R. Mangalam)
+      - Photo (organiser), QR image
+    * For printing to PVC/CR80: print at 100% scale, ensure a bleed of ~3mm if printer demands
+    * To export as PNG or PDF at high-res: in browser Print → Save as PDF (set paper size to custom in mm if possible)
+    * Want this generated dynamically? I can provide a small script (JS / server) to inject name/photo/ID and export PNG/PDF.
+  -->
+</body>
+</html>
