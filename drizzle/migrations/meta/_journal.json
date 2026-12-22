@@ -1,0 +1,223 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1791610985186,
+      "tag": "0000_tighten_open_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791612178927,
+      "tag": "0001_validate_team_registration_insert",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791613471216,
+      "tag": "0002_public_teams_definer",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791731537739,
+      "tag": "0003_rooms_capacity_admin_summary",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791812206839,
+      "tag": "0004_mark_lock_logs_member_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1791886605025,
+      "tag": "0005_food_coupons",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1791986123259,
+      "tag": "0006_security_registration_gate_member_lookup_tg",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1791987203670,
+      "tag": "0007_member_status_leader_fix",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1792084358823,
+      "tag": "0008_fee_default_500",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1792169985126,
+      "tag": "0009_announcements_archive",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1792290239733,
+      "tag": "0010_email_campaign_queue",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1792591579974,
+      "tag": "0011_university_registration_private_file_registry",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1792591761826,
+      "tag": "0012_backfill_opaque_existing_file_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1792800436393,
+      "tag": "0013_gap_fill_team_ids_drop_id_card",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1793053984427,
+      "tag": "0014_university_check_insert_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1793227094256,
+      "tag": "0015_coordinator_atomic_team_edit",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1793419100808,
+      "tag": "0016_public_counts_single_scan",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1793502946397,
+      "tag": "0017_apply_public_counts_single_scan",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1793502994267,
+      "tag": "0018_atomic_team_serial_on_insert",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1793641624788,
+      "tag": "0019_cascade_team_id_rename",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1794401697127,
+      "tag": "0020_attendance_scan_windows",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1794582329958,
+      "tag": "0021_member_change_removals_fee75",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1794582375461,
+      "tag": "0022_member_change_leader_check",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1794583037711,
+      "tag": "0023_member_change_fees_leader",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1794629708642,
+      "tag": "0024_member_change_override",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1794707782518,
+      "tag": "0025_coordinator_submission_delete",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1794708166015,
+      "tag": "0026_safe_submission_retry",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1795084962268,
+      "tag": "0027_attendance_volunteers_can_scan",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1795092385217,
+      "tag": "0028_judges_default_to_all_teams",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1795094769832,
+      "tag": "0029_attendance_scan_missing_team_message",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1795123083822,
+      "tag": "0030_judge_shared_progress",
+      "breakpoints": true
+    }
+  ]
+}
