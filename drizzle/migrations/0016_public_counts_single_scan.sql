@@ -1,0 +1,3 @@
+CREATE OR REPLACE FUNCTION public.public_event_counts() RETURNS jsonb LANGUAGE sql STABLE SECURITY INVOKER SET search_path = public AS $$ SELECT jsonb_build_object('teams',count(*),'finalists',count(*) FILTER (WHERE is_finalist),'submissions',count(*) FILTER (WHERE has_submission)) FROM public.public_teams; $$;
+REVOKE ALL ON FUNCTION public.public_event_counts() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.public_event_counts() TO anon, authenticated, service_role;
