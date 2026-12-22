@@ -1,0 +1,22 @@
+project_id = "eqhfaefiulyhahcvgtck"
+
+[functions]
+  [functions.auth-email-hook]
+    verify_jwt = false
+
+[functions.preview-transactional-email]
+verify_jwt = false
+[functions.judge-invite]
+verify_jwt = false
+[functions.member-change-email]
+verify_jwt = false
+
+[functions.presentation-manager-invite]
+verify_jwt = false
+
+[functions.food-coupon-notice]
+verify_jwt = false
+[functions.certificate-notice]
+verify_jwt = false
+[functions.participant-mail-campaign]
+verify_jwt = false
