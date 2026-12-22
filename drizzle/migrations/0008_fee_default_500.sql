@@ -1,0 +1,1 @@
+ALTER TABLE public.teams ALTER COLUMN payment_amount SET DEFAULT 500;
