@@ -1,0 +1,45 @@
+<div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {filteredTeams?.map((team) => (
+              <Card key={team.id} className="p-6 hover:scale-105 transition-transform cursor-pointer">
+                <h3 className="font-bold text-lg mb-2">{team.team_id}</h3>
+                <p className="text-xl mb-4">{team.team_name}</p>
+                <div className="space-y-2 text-sm">
+                  <p><span className="font-semibold">Leader:</span> {team.team_leader}</p>
+                  {team.team_members?.map((member, idx) => (
+                    <p key={idx}><span className="font-semibold">Member {idx + 1}:</span> {member}</p>
+                  ))}
+                </div>
+              </Card>
+            ))}
+          </div>
+        )}
+      </div>
+      <card>
+      ))}
+      </div>
+      )}
+      </div>
+      <card>
+      </card>
+      <div>
+      <card>
+      </div>
+      </card>
+      <div>
+      </div>
+      <card>
+      <button>
+      </button>
+      <card>
+      </card>
+      
+
+      //try
+      <div>
+      <class>
+      <card>
+      <main try block
+      {
+        try
+        
+      }
