@@ -1,0 +1,21 @@
+# Architecture rules
+- Return normal OTP resend cooldowns as typed non-success responses, resume the server countdown without issuing a code, and retain HTTP 429 for actual abuse/provider limits; expected waits must not look like runtime failures.
+- Recheck scanned-present attendance inside food notice sending, bind food/certificate recipients to stored member records, and save status only after accepted delivery; client selection is not an eligibility or delivery guarantee.
+- Derive participant email lookup from saved audit/campaign outcomes and current certificate versions; queued, suppressed and failed attempts must never be labeled sent.
+- Send judge, presentation evaluator and volunteer invitations and member-change event notices through dedicated functions with stored recipients, protected coordinator checks, per-event deduplication, and email audit outcomes; this prevents arbitrary sending and preserves attribution.
+- Render stored media through ResilientImage/useFileMedia rather than file-viewer URLs in image tags; viewers return HTML while the shared loader retrieves validated bytes.
+- PPT retry checks saved status before retransmitting and keeps the selected file in memory with a stable attempt key; deletion uses the admin-only audited RPC and preserves evaluation marks.
+- Keep participant preparation tools client-side and store only personal drafts/bookmarks locally; files must not upload until the authenticated submission flow.
+- Use the existing feature_flags table for coordinator-managed homepage tool visibility; existing server policies and audit triggers remain authoritative.
+- Reuse site_resources for the public searchable resource library rather than maintaining a second resource collection.
+- Campaign queues send one email per recipient through Lovable email by default; Brevo is used only when an admin has activated and selected it, per the owner's instruction.
+- Serialize existing campaign processing with a short-lived worker claim and respect saved hourly pace and provider credits; the dashboard drives continuation, not a permanent scheduled poll.
+- Certificate/results notices use stored participant addresses and canonical team evaluations, validate coordinator-selected finalists/winners, snapshot the reviewed marks in existing campaigns, and always send the fixed React Email template through Lovable; version keys deduplicate repeated sends without changing legacy leader-only result notices.
+- Keep university validation shared across registration inputs and enforce it again on team insertion; no student ID uploads are part of registration.
+- Save coordinator team edits through the admin-only atomic edit function with stable member identities and optimistic concurrency; synchronize credentials and attendance/coupon names without exposing private contact fields publicly.
+- Use a server-only file registry for branded opaque viewer URLs; private student IDs require a verified admin session and no shared caching. Hosting does not support custom reverse proxies, so byte requests use Cloud functions without exposing provider IDs in user-facing links.
+- Persist only explicitly allowlisted public queries and server-designated immutable public file bytes on devices; never persist authenticated queries, registration controls or private file responses to prevent stale permissions and private-data leakage.
+- Keep registration rehearsals in intercepted browser tests, not a production query-parameter mode, so testing cannot collide with real signup.
+- Allocate registration serials inside the team INSERT transaction; use its returned Team ID for credentials and email so simultaneous requests cannot reuse a serial.
+- Read homepage event totals through the public_event_counts aggregate RPC; preserve public-view filtering and cache only its public totals.
+- PPT uploads authenticate with team credentials server-side and retain deadline/idempotency checks; the upload flow never sends email automatically.- Public site copy is published by admins as a JSON file in public file storage (one-click dashboard button); visitors read it first and the bundled snapshot is only a fallback, so content updates need no redeploy or database reads.
